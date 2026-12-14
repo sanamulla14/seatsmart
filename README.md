@@ -1,4 +1,4 @@
-# SeatSmart
+﻿# SeatSmart
 
 SeatSmart is an event registration app with an automatic waitlist. It solves a common organiser problem: an event has a fixed number of seats, and when someone cancels, the next person in line should get the seat without any manual work.
 
@@ -134,16 +134,15 @@ Major workflows were tested manually in the browser. Tick each item only after c
 
 ## AI development experience (Code0)
 
-I used the Code0 VS Code extension during development. _Write 2 to 3 sentences in your own words about how you used it and what you found useful or limiting._
+I used the Code0 (CodeZero) VS Code extension with GitHub Copilot as its agent. Setup took significant time: it needed Copilot CLI installed and signed in, and the repository connected to GitHub before it would run tasks. Its Run step did not edit my files, so I applied the code it showed by hand.
 
 | # | Task | How Code0 helped | What I verified myself | Outcome |
 |---|------|------------------|------------------------|---------|
-| 1 | Understanding the waitlist logic in `routes/events.js` | | | |
-| 2 | Understanding the authentication flow | | | |
-| 3 | Restricting who can cancel a registration | | | |
-| 4 | Writing API tests for the registration flow | | | |
-| 5 | Reviewing `EventDetail.jsx` for bugs | | | |
+| 1 | Planning the event and registration API | Produced a plan for the Event and Registration models and routes | Read the plan and checked it covered the capacity rule, duplicate emails and oldest-first promotion | Approved the plan |
+| 2 | Writing the models and routes | Showed the full code in chat with explanations, without editing files | Created the files myself, ran them, and tested waitlisting, promotion, duplicates (409) and validation (400) | Working API |
+| 3 | Reviewing routes/events.js for bugs | Listed three risks: a race between cancel and waitlist join, transactions needing a replica set, and confirmedCount drift | Checked each against the code. I agree all three are plausible but have not reproduced the race | Documented as known limitations |
 
+Other tools: I also used Claude for environment setup, debugging and planning.
 ## Known limitations
 
 - Cancel buttons are only shown to the event creator and to the registrant with the matching email, but the API does not enforce this yet; any logged-in user could call the DELETE endpoint directly.
