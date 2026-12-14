@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const mongoose = require('mongoose');
 const Event = require('../models/Event');
 const Registration = require('../models/Registration');
@@ -23,6 +23,21 @@ router.get('/', async (req, res, next) => {
   try {
     const events = await Event.find().sort({ date: 1 });
     res.json(events);
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get('/:eventId', async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.eventId)) {
+      throw httpError(400, 'Invalid event ID.');
+    }
+    const event = await Event.findById(req.params.eventId);
+    if (!event) {
+      throw httpError(404, 'Event not found.');
+    }
+    res.json(event);
   } catch (error) {
     next(error);
   }
@@ -55,7 +70,8 @@ router.post('/', async (req, res, next) => {
     const event = new Event({
       title: body.title.trim(),
       date: new Date(body.date),
-      capacity: body.capacity
+      capacity: body.capacity,
+      createdBy: req.user.id
     });
 
     await event.save();
@@ -258,4 +274,16 @@ router.delete(
   }
 );
 
+router.get('/:eventId/registrations', async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.eventId)) {
+      throw httpError(400, 'Invalid event ID.');
+    }
+    const registrations = await Registration.find({ event: req.params.eventId }).sort({ createdAt: 1 });
+    res.json(registrations);
+  } catch (error) {
+    next(error);
+  }
+});
 module.exports = router;
+

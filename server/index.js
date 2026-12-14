@@ -1,4 +1,4 @@
-﻿require('dotenv').config();
+require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
@@ -6,6 +6,13 @@ const mongoose = require('mongoose');
 const Event = require('./models/Event');
 const Registration = require('./models/Registration');
 const eventsRouter = require('./routes/events');
+const authRouter = require('./routes/auth');
+const requireAuth = require('./middleware/auth');
+
+if (!process.env.JWT_SECRET) {
+  console.error('Missing JWT_SECRET in server/.env (see .env.example).');
+  process.exit(1);
+}
 
 const app = express();
 
@@ -16,7 +23,8 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/api/events', eventsRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/events', requireAuth, eventsRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found.' });

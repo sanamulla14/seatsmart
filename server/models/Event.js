@@ -1,4 +1,4 @@
-﻿const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
 const eventSchema = new mongoose.Schema({
   title: {
@@ -20,6 +20,7 @@ const eventSchema = new mongoose.Schema({
       message: 'Capacity must be a whole number.'
     }
   },
+  createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   // Maintained by the registration routes to prevent overbooking.
   confirmedCount: {
     type: Number,
