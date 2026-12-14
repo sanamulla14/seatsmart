@@ -124,9 +124,9 @@ Major workflows were tested manually in the browser. Tick each item only after c
 
 ## Screenshots
 
-| Login | Events |
-|---|---|
-| ![Login](screenshots/login.png) | ![Events](screenshots/events.png) |
+| Login |
+|---|
+| ![Login](screenshots/login.png) |
 
 | Create event | Event detail with waitlist |
 |---|---|
@@ -150,3 +150,5 @@ Other tools: I also used Claude for environment setup, debugging and planning.
 - There is no password reset or email verification.
 - There are no automated tests yet; testing is manual (see the checklist above).
 - Events created before login was added have no creator, so only registrants can cancel their own entries on them.
+
+
